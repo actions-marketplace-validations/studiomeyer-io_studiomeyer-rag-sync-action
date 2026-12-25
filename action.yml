@@ -1,0 +1,33 @@
+name: StudioMeyer RAG Docs Sync
+description: Sync Markdown and text documentation to your StudioMeyer RAG archive over MCP.
+branding:
+  icon: book-open
+  color: blue
+inputs:
+  api-key:
+    description: Archive service key (rags_...) with write scope.
+    required: true
+  paths:
+    description: Repository-relative glob patterns separated by newlines or commas.
+    required: false
+    default: |
+      docs/**/*.md
+      README.md
+  base-url:
+    description: HTTPS origin of the StudioMeyer RAG service.
+    required: false
+    default: https://rag.studiomeyer.io
+  dry-run:
+    description: Compare files with the archive and report planned changes without writing.
+    required: false
+    default: 'false'
+outputs:
+  synced-count:
+    description: Number of files successfully saved or revised.
+  skipped-count:
+    description: Number of unchanged, unsupported or dry-run files.
+  failed-count:
+    description: Number of failed files or rejected paths.
+runs:
+  using: node20
+  main: dist/index.js

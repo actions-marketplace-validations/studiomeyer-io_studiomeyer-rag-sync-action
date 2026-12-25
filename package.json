@@ -1,0 +1,23 @@
+{
+  "name": "studiomeyer-rag-sync-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sync repository documentation to StudioMeyer RAG over MCP.",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:dist": "node scripts/build.mjs --check",
+    "test": "tsc && node --test .test-build/test/*.test.js && npm run check:dist"
+  },
+  "dependencies": {
+    "@actions/core": "3.0.1",
+    "minimatch": "11.0.23"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
